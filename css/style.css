@@ -617,17 +617,15 @@ p {
 .reveal {
   opacity: 0;
   transform: translateY(28px);
-  clip-path: inset(0 0 100% 0);
   transition:
     opacity 0.7s var(--ease),
-    transform 0.7s var(--ease),
-    clip-path 0.9s var(--ease);
+    transform 0.7s var(--ease);
 }
 
 .reveal.is-in {
   opacity: 1;
   transform: none;
-  clip-path: inset(0 0 0 0);
+  animation: reveal-glitch 0.6s steps(4) both;
 }
 
 .no-js .reveal {
@@ -701,7 +699,7 @@ p {
 }
 
 .hero h1 {
-  font-size: clamp(3.4rem, 10.5vw, 8.2rem);
+  font-size: clamp(3rem, 8.2vw, 6.6rem);
   position: relative;
 }
 
@@ -710,7 +708,7 @@ p {
 }
 
 .hero h1 .line-sm {
-  font-size: 0.5em;
+  font-size: 0.56em;
   line-height: 0.9;
 }
 
@@ -751,9 +749,13 @@ p {
   animation: glitch-b 0.45s steps(3) infinite;
 }
 
+.hero .role .accent {
+  white-space: nowrap;
+}
+
 .hero .role {
-  font-size: clamp(1.8rem, 4.4vw, 3.4rem);
-  margin-top: 10px;
+  font-size: clamp(1.6rem, 3.6vw, 2.8rem);
+  margin: 12px 0 0;
 }
 
 .hero .episode {
@@ -1828,17 +1830,14 @@ p {
 
 .magi-unit[data-magi="casper"] {
   grid-area: casper;
-  clip-path: polygon(0 0, 100% 0, 100% 72%, 82% 100%, 0 100%);
 }
 
 .magi-unit[data-magi="balthasar"] {
   grid-area: balthasar;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 18% 100%, 0 72%);
 }
 
 .magi-unit[data-magi="melchior"] {
   grid-area: melchior;
-  clip-path: polygon(14% 0, 86% 0, 100% 30%, 100% 100%, 0 100%, 0 30%);
 }
 
 .magi-unit .name {
@@ -2330,6 +2329,10 @@ p {
   max-width: 720px;
 }
 
+.alert-box p {
+  margin: 0;
+}
+
 .alert-box .jp {
   font-size: clamp(2.6rem, 9vw, 6rem);
   line-height: 1;
@@ -2424,6 +2427,24 @@ p {
   100% {
     clip-path: inset(30% 0 40% 0);
     transform: translate(2px, 0);
+  }
+}
+
+@keyframes reveal-glitch {
+  0% {
+    clip-path: inset(0 0 85% 0);
+  }
+
+  40% {
+    clip-path: inset(30% 0 30% 0);
+  }
+
+  70% {
+    clip-path: inset(0 0 40% 0);
+  }
+
+  100% {
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -2579,7 +2600,15 @@ p {
 
 @media (max-width: 560px) {
   .battery {
-    display: none;
+    padding: 2px 6px;
+  }
+
+  .battery .time {
+    font-size: 0.9rem;
+  }
+
+  .units button {
+    padding: 6px 7px;
   }
 
   .brand-text small {
@@ -2606,6 +2635,15 @@ p {
 
   .data-sheet {
     grid-template-columns: 1fr;
+  }
+
+  .stat {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stat:last-child {
+    border-bottom: 0;
   }
 
   .data-sheet div {
@@ -2670,4 +2708,26 @@ p {
 .channels .kicker {
   font-weight: 400;
   line-height: 1.6;
+}
+
+.power-out::after {
+  content: "電源切れ · ENERGIA ESGOTADA — CLIQUE NA BATERIA PARA RECONECTAR";
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 7000;
+  padding: 10px 16px;
+  background: var(--red);
+  color: var(--bg);
+  font-family: var(--f-mono);
+  font-size: 0.85rem;
+  text-align: center;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  animation: blink 1s steps(2) infinite;
+}
+
+.power-out .battery {
+  border-color: var(--red);
 }
