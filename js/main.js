@@ -6,7 +6,6 @@
 
   var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finePointer = window.matchMedia('(pointer: fine)').matches;
 
   /* ---------- armazenamento seguro ---------- */
   var store = {
@@ -96,35 +95,6 @@
     });
   }
 
-  /* ---------- bateria interna (contagem regressiva de 5 min) ---------- */
-  var battery = document.getElementById('battery');
-  var batteryTime = document.getElementById('battery-time');
-  var LIMIT = 5 * 60 * 1000;
-  var start = Number(store.get('eva-battery', session)) || Date.now();
-  store.set('eva-battery', String(start), session);
-
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function tickBattery() {
-    var left = Math.max(0, LIMIT - (Date.now() - start));
-    var m = Math.floor(left / 60000);
-    var s = Math.floor((left % 60000) / 1000);
-    var cs = Math.floor((left % 1000) / 10);
-    if (batteryTime) { batteryTime.textContent = pad(m) + ':' + pad(s) + ':' + pad(cs); }
-    if (battery) { battery.classList.toggle('low', left < 60000); }
-    document.body.classList.toggle('power-out', left === 0);
-  }
-  if (battery) {
-    battery.addEventListener('click', function () {
-      start = Date.now();
-      store.set('eva-battery', String(start), session);
-      Sound.beep(220, 0.2, 'triangle', 0.05);
-      setTimeout(function () { Sound.beep(440, 0.2, 'triangle', 0.05); }, 120);
-      tickBattery();
-    });
-  }
-  tickBattery();
-  setInterval(tickBattery, 50);
-
   /* ---------- efeitos de tela: granulação + scanlines ---------- */
   var grain = document.createElement('canvas');
   grain.className = 'fx-grain';
@@ -156,33 +126,6 @@
   window.addEventListener('resize', function () { sizeGrain(); drawGrain(); });
   if (!reduceMotion) {
     setInterval(function () { if (!document.hidden) { drawGrain(); } }, 90);
-  }
-
-  /* ---------- cursor de mira ---------- */
-  if (finePointer) {
-    var cursor = document.createElement('div');
-    cursor.className = 'cursor';
-    cursor.setAttribute('aria-hidden', 'true');
-    cursor.innerHTML = '<span class="cursor-ring"></span><span class="cursor-label"></span>';
-    var label = cursor.querySelector('.cursor-label');
-    document.body.appendChild(cursor);
-    var locked = false;
-    var interactive = 'a, button, summary, label, input, textarea, select, canvas, [data-hover]';
-
-    document.addEventListener('mousemove', function (e) {
-      if (!document.body.classList.contains('has-cursor')) { document.body.classList.add('has-cursor'); }
-      cursor.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
-      var target = e.target.closest ? e.target.closest(interactive) : null;
-      locked = !!target;
-      cursor.classList.toggle('lock', locked);
-      label.textContent = locked
-        ? 'ALVO TRAVADO'
-        : 'X:' + String(e.clientX).padStart(4, '0') + ' Y:' + String(e.clientY).padStart(4, '0');
-    });
-    document.addEventListener('mousedown', function () { cursor.classList.add('down'); });
-    document.addEventListener('mouseup', function () { cursor.classList.remove('down'); });
-    document.addEventListener('mouseleave', function () { cursor.style.opacity = '0'; });
-    document.addEventListener('mouseenter', function () { cursor.style.opacity = '1'; });
   }
 
   /* bip discreto ao passar em links e botões */
@@ -222,28 +165,13 @@
     a.addEventListener('focus', function () { scramble(lab); });
   });
 
-  /* ---------- revelação ao rolar + contadores ---------- */
-  function countUp(el) {
-    var target = Number(el.getAttribute('data-count'));
-    if (reduceMotion) { el.textContent = target; return; }
-    var t0 = performance.now();
-    var dur = 1400;
-    (function step(now) {
-      var p = Math.min(1, (now - t0) / dur);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased);
-      if (p < 1) { requestAnimationFrame(step); }
-    })(t0);
-  }
-
+  /* ---------- revelação ao rolar ---------- */
   var reveals = document.querySelectorAll('.reveal');
-  var counters = document.querySelectorAll('[data-count]');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) { return; }
         entry.target.classList.add('is-in');
-        entry.target.querySelectorAll('[data-count]').forEach(countUp);
         io.unobserve(entry.target);
       });
     }, { threshold: 0.15 });
@@ -251,7 +179,6 @@
       el.style.transitionDelay = (i % 3) * 90 + 'ms';
       io.observe(el);
     });
-    counters.forEach(function (c) { c.textContent = '0'; });
   } else {
     reveals.forEach(function (el) { el.classList.add('is-in'); });
   }
@@ -268,10 +195,10 @@
 
   /* ---------- transição entre páginas: title card ---------- */
   var EPISODES = {
-    'index.html': { ep: '01', small: 'Neon Genesis', big: 'Início', jp: '起動' },
-    'sobre.html': { ep: '02', small: 'Ficha do', big: 'Piloto', jp: '自己紹介' },
-    'projetos.html': { ep: '03', small: 'Os arquivos', big: 'Da NERV', jp: '作品' },
-    'contato.html': { ep: '04', small: 'Abrir', big: 'Transmissão', jp: '連絡' }
+    'index.html': { ep: '01', small: 'Lucas Barros', big: 'Início', jp: '起動' },
+    'sobre.html': { ep: '02', small: 'Perfil', big: 'Sobre mim', jp: '自己紹介' },
+    'projetos.html': { ep: '03', small: 'Arquivos', big: 'Projetos', jp: '作品' },
+    'contato.html': { ep: '04', small: 'Canais', big: 'Contato', jp: '連絡' }
   };
 
   var card = document.createElement('div');
@@ -327,69 +254,6 @@
     store.set('eva-card', file, session);
     Sound.beep(110, 0.35, 'sawtooth', 0.05);
     setTimeout(function () { location.href = url.href; }, reduceMotion ? 0 : 750);
-  });
-
-  /* ---------- alerta: padrão azul (easter egg) ---------- */
-  var alertEl = null;
-  var siren = null;
-  var lastFocus = null;
-
-  function openAlert() {
-    if (alertEl) { return; }
-    lastFocus = document.activeElement;
-    alertEl = document.createElement('div');
-    alertEl.className = 'alert';
-    alertEl.setAttribute('role', 'alertdialog');
-    alertEl.setAttribute('aria-modal', 'true');
-    alertEl.setAttribute('aria-labelledby', 'alert-title');
-    alertEl.innerHTML =
-      '<div class="alert-hex"></div>' +
-      '<div class="alert-box">' +
-      '<p class="jp" lang="ja">緊急事態</p>' +
-      '<p class="tc" id="alert-title">Padrão azul detectado</p>' +
-      '<p class="mono">ANJO SE APROXIMANDO DE TÓQUIO-3 · TODOS OS PILOTOS PARA SUAS UNIDADES</p>' +
-      '<button type="button">CANCELAR ALERTA [ESC]</button>' +
-      '</div>';
-    document.body.appendChild(alertEl);
-    var btn = alertEl.querySelector('button');
-    btn.addEventListener('click', closeAlert);
-    btn.focus();
-    var hi = true;
-    Sound.beep(960, 0.3, 'sawtooth', 0.05);
-    siren = setInterval(function () {
-      hi = !hi;
-      Sound.beep(hi ? 960 : 720, 0.3, 'sawtooth', 0.05);
-    }, 350);
-  }
-
-  function closeAlert() {
-    if (!alertEl) { return; }
-    clearInterval(siren);
-    alertEl.remove();
-    alertEl = null;
-    if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
-  }
-
-  document.querySelectorAll('[data-alert]').forEach(function (b) {
-    b.addEventListener('click', openAlert);
-  });
-
-  /* código Konami ou digitar "anjo" dispara o alerta */
-  var KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-  var keys = [];
-  var typed = '';
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeAlert(); return; }
-    var tag = (e.target.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'textarea' || tag === 'select') { return; }
-    keys.push(e.key.length === 1 ? e.key.toLowerCase() : e.key);
-    keys = keys.slice(-KONAMI.length);
-    typed = (typed + (e.key.length === 1 ? e.key.toLowerCase() : '')).slice(-6);
-    if (keys.join() === KONAMI.join() || /anjo$|angel$/.test(typed)) {
-      keys = [];
-      typed = '';
-      openAlert();
-    }
   });
 
   /* ano atual no rodapé */

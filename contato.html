@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lucas Barros Cavalcanti — Portfólio | EP:04 Contato</title>
-  <meta name="description" content="Entre em contato com Lucas Barros Cavalcanti. Mensagens avaliadas pelo sistema MAGI.">
+  <title>Lucas Barros — Portfólio | EP:04 Contato</title>
+  <meta name="description" content="Contato de Lucas Barros: e-mail e GitHub.">
   <meta name="theme-color" content="#0b0a0c">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,6 @@
     try { var u = localStorage.getItem('eva-unit'); if (u) { document.documentElement.setAttribute('data-unit', u); } } catch (e) {}
   </script>
   <script src="js/main.js" defer></script>
-  <script src="js/contato.js" defer></script>
 </head>
 <body data-page="contato">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -25,7 +24,7 @@
     <div class="wrap topbar-inner">
       <a class="brand" href="index.html">
         <svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="none" stroke="#d7263d" stroke-width="3"/><polygon points="32,16 46,24 46,40 32,48 18,40 18,24" fill="none" stroke="#ece6d6" stroke-width="2"/><circle cx="32" cy="32" r="4" fill="#ece6d6"/></svg>
-        <span class="brand-text"><strong>L. CAVALCANTI</strong><small>PILOTO-04 // DEV</small></span>
+        <span class="brand-text"><strong>L. BARROS</strong><small>PORTFÓLIO // DEV</small></span>
       </a>
 
       <nav class="main-nav" id="menu" aria-label="Navegação principal">
@@ -38,11 +37,10 @@
       </nav>
 
       <div class="hud">
-        <button type="button" class="battery" id="battery" title="Clique para reconectar o cabo umbilical"><span class="jp" lang="ja">活動限界まで</span><span class="time" id="battery-time">05:00:00</span></button>
-        <div class="units" role="group" aria-label="Escolher unidade (tema de cores)">
-          <button type="button" data-unit="00" aria-pressed="false" title="Unidade 00 — azul">00</button>
-          <button type="button" data-unit="01" aria-pressed="true" title="Unidade 01 — roxo">01</button>
-          <button type="button" data-unit="02" aria-pressed="false" title="Unidade 02 — vermelho">02</button>
+        <div class="units" role="group" aria-label="Escolher tema de cores">
+          <button type="button" data-unit="00" aria-pressed="false" title="Tema azul">00</button>
+          <button type="button" data-unit="01" aria-pressed="true" title="Tema roxo">01</button>
+          <button type="button" data-unit="02" aria-pressed="false" title="Tema vermelho">02</button>
         </div>
         <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false">SOM: OFF</button>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu">MENU</button>
@@ -54,114 +52,26 @@
     <header class="page-title">
       <div class="wrap page-title-grid">
         <div>
-          <p class="kicker">Canal de comunicação // Linha segura</p>
+          <p class="kicker">Canal de comunicação</p>
           <h1 class="tc">Transmissão<small>Contato</small></h1>
-          <p class="ep-line"><span>Episódio:04</span><span class="dim">Você (não) está sozinho</span></p>
+          <p class="ep-line"><span>Episódio:04</span><span class="dim">Canais diretos</span></p>
         </div>
         <p class="jp vertical" lang="ja">連絡</p>
       </div>
       <span class="tc bg-word" aria-hidden="true">Signal</span>
     </header>
 
-    <section class="section" aria-labelledby="form-title">
-      <div class="wrap contact-grid">
-        <div>
-          <p class="kicker">Preencha e submeta ao MAGI</p>
-          <h2 id="form-title" class="tc form-title">Enviar mensagem</h2>
-          <!-- Troque o e-mail abaixo (action) pelo seu endereço real -->
-          <form class="form" id="contact-form" action="mailto:seu-email@exemplo.com" method="post" enctype="text/plain" novalidate>
-            <div class="field">
-              <label for="nome">Nome do piloto</label>
-              <input id="nome" name="nome" type="text" autocomplete="name" required minlength="2" placeholder="Como devo te chamar?">
-              <span class="hint" id="nome-hint">Mínimo de 2 caracteres.</span>
-            </div>
-            <div class="field">
-              <label for="email">Frequência (e-mail)</label>
-              <input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
-              <span class="hint" id="email-hint">Para eu poder responder.</span>
-            </div>
-            <div class="field">
-              <label for="assunto">Tipo de missão</label>
-              <select id="assunto" name="assunto">
-                <option>Oportunidade de estágio ou emprego</option>
-                <option>Projeto freelance</option>
-                <option>Colaboração</option>
-                <option>Só queria dizer oi</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="mensagem">Mensagem</label>
-              <textarea id="mensagem" name="mensagem" required minlength="20" maxlength="600" placeholder="Conte sobre a sua missão..."></textarea>
-              <span class="hint counter" id="mensagem-hint">0 / 600 · mínimo de 20 caracteres</span>
-            </div>
-            <div>
-              <button type="submit" class="btn btn-accent">Submeter ao MAGI <span class="arrow">→</span></button>
-            </div>
-          </form>
+    <section class="section" aria-labelledby="channels-title">
+      <div class="wrap contact-only">
+        <div class="channels reveal">
+          <h2 id="channels-title" class="kicker">Canais diretos</h2>
+          <address>
+            <ul>
+              <li><a href="mailto:lucasbarroscavalcanti@gmail.com"><span>E-mail</span><span class="mono">lucasbarroscavalcanti@gmail.com</span></a></li>
+              <li><a href="https://github.com/saculmis"><span>GitHub</span><span class="mono">@saculmis</span></a></li>
+            </ul>
+          </address>
         </div>
-
-        <div>
-          <section class="magi" aria-labelledby="magi-title">
-            <h2 id="magi-title"><span>SISTEMA MAGI</span><span lang="ja">審議</span></h2>
-            <div class="magi-board">
-              <div class="magi-unit" data-magi="casper">
-                <span class="name">CASPER·3</span>
-                <output id="magi-casper">待機</output>
-                <span class="why">avalia a mensagem</span>
-              </div>
-              <div class="magi-unit" data-magi="balthasar">
-                <span class="name">BALTHASAR·2</span>
-                <output id="magi-balthasar">待機</output>
-                <span class="why">avalia o e-mail</span>
-              </div>
-              <div class="magi-unit" data-magi="melchior">
-                <span class="name">MELCHIOR·1</span>
-                <output id="magi-melchior">待機</output>
-                <span class="why">avalia o nome</span>
-              </div>
-            </div>
-            <p class="magi-verdict" id="magi-verdict" aria-live="polite">AGUARDANDO SOLICITAÇÃO…</p>
-          </section>
-
-          <div class="channels">
-            <h2 class="kicker">Canais diretos</h2>
-            <address>
-              <ul>
-                <li><a href="mailto:seu-email@exemplo.com"><span>E-mail</span><span class="mono">seu-email@exemplo.com</span></a></li>
-                <li><a href="https://github.com/saculmis"><span>GitHub</span><span class="mono">@saculmis</span></a></li>
-                <li><a href="https://www.linkedin.com/"><span>LinkedIn</span><span class="mono">/in/seu-perfil</span></a></li>
-              </ul>
-            </address>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section faq" aria-labelledby="faq-title">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <p class="kicker">Briefing</p>
-            <h2 id="faq-title" class="tc">Perguntas frequentes</h2>
-          </div>
-          <p class="jp" lang="ja">質問</p>
-        </div>
-        <details>
-          <summary>Você está disponível para estágio?</summary>
-          <p>Sim! Estou em busca de oportunidades de estágio e de projetos em que eu possa aprender e contribuir.</p>
-        </details>
-        <details>
-          <summary>Quanto tempo leva para responder?</summary>
-          <p>Normalmente até dois dias úteis, mais rápido do que o tempo que um anjo leva para chegar a Tóquio-3.</p>
-        </details>
-        <details>
-          <summary>Como esse formulário funciona?</summary>
-          <p>Os três computadores MAGI analisam o que você escreveu. Se a decisão for unânime, o seu programa de e-mail abre com a mensagem pronta para enviar.</p>
-        </details>
-        <details>
-          <summary>Qual é a melhor unidade?</summary>
-          <p>Use os botões 00, 01 e 02 no topo da página e decida você mesmo. Mas a resposta certa é a 01.</p>
-        </details>
       </div>
     </section>
   </main>
@@ -170,8 +80,8 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <p class="footer-big jp" lang="ja">逃げちゃダメだ。</p>
-          <p class="dim">“Eu não posso fugir.” Feito à mão com HTML, CSS e JavaScript.</p>
+          <p class="footer-big jp" lang="ja">ルーカス・バロス</p>
+          <p class="dim">Lucas Barros · Estudante de Ciência da Computação.</p>
         </div>
         <nav aria-label="Navegação do rodapé">
           <h2>ÍNDICE</h2>
@@ -185,15 +95,13 @@
         <div>
           <h2>CANAIS</h2>
           <ul>
+            <li><a href="mailto:lucasbarroscavalcanti@gmail.com">E-mail</a></li>
             <li><a href="https://github.com/saculmis">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
-            <li><a href="contato.html">E-mail</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© <span id="year">2026</span> Lucas Barros Cavalcanti · Projeto de fã, sem afiliação com Khara ou Gainax.</p>
-        <button type="button" class="alert-btn" data-alert>⚠ TESTAR ALERTA</button>
+        <p>© <span id="year">2026</span> Lucas Barros Cavalcanti</p>
       </div>
     </div>
   </footer>

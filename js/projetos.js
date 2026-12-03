@@ -63,7 +63,7 @@
   function openFile(article) {
     var thumb = article.querySelector('.thumb');
     var head = Array.prototype.map.call(article.querySelectorAll('.file-head span'), function (sp) { return sp.textContent; });
-    mCode.textContent = head.join(' · ') + ' · CONFIDENCIAL';
+    mCode.textContent = head.join(' · ');
     mThumb.className = thumb.className;
     mThumb.innerHTML = thumb.innerHTML;
     mTitle.textContent = article.querySelector('h2').textContent;

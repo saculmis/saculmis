@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lucas Barros Cavalcanti — Portfólio | EP:03 Projetos</title>
-  <meta name="description" content="Arquivos da NERV: projetos de Lucas Barros Cavalcanti em HTML, CSS e JavaScript.">
+  <title>Lucas Barros — Portfólio | EP:03 Projetos</title>
+  <meta name="description" content="Projetos de Lucas Barros: Naruto Bot (TypeScript) e CofreSeguro (Python).">
   <meta name="theme-color" content="#0b0a0c">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,7 @@
     <div class="wrap topbar-inner">
       <a class="brand" href="index.html">
         <svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="none" stroke="#d7263d" stroke-width="3"/><polygon points="32,16 46,24 46,40 32,48 18,40 18,24" fill="none" stroke="#ece6d6" stroke-width="2"/><circle cx="32" cy="32" r="4" fill="#ece6d6"/></svg>
-        <span class="brand-text"><strong>L. CAVALCANTI</strong><small>PILOTO-04 // DEV</small></span>
+        <span class="brand-text"><strong>L. BARROS</strong><small>PORTFÓLIO // DEV</small></span>
       </a>
 
       <nav class="main-nav" id="menu" aria-label="Navegação principal">
@@ -38,11 +38,10 @@
       </nav>
 
       <div class="hud">
-        <button type="button" class="battery" id="battery" title="Clique para reconectar o cabo umbilical"><span class="jp" lang="ja">活動限界まで</span><span class="time" id="battery-time">05:00:00</span></button>
-        <div class="units" role="group" aria-label="Escolher unidade (tema de cores)">
-          <button type="button" data-unit="00" aria-pressed="false" title="Unidade 00 — azul">00</button>
-          <button type="button" data-unit="01" aria-pressed="true" title="Unidade 01 — roxo">01</button>
-          <button type="button" data-unit="02" aria-pressed="false" title="Unidade 02 — vermelho">02</button>
+        <div class="units" role="group" aria-label="Escolher tema de cores">
+          <button type="button" data-unit="00" aria-pressed="false" title="Tema azul">00</button>
+          <button type="button" data-unit="01" aria-pressed="true" title="Tema roxo">01</button>
+          <button type="button" data-unit="02" aria-pressed="false" title="Tema vermelho">02</button>
         </div>
         <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false">SOM: OFF</button>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu">MENU</button>
@@ -54,9 +53,9 @@
     <header class="page-title">
       <div class="wrap page-title-grid">
         <div>
-          <p class="kicker">Banco de dados MAGI // Arquivos liberados</p>
+          <p class="kicker">Banco de dados // Arquivos liberados</p>
           <h1 class="tc">Arquivos<small>Projetos</small></h1>
-          <p class="ep-line"><span>Episódio:03</span><span class="dim">Padrões detectados</span></p>
+          <p class="ep-line"><span>Episódio:03</span><span class="dim">Projetos selecionados</span></p>
         </div>
         <p class="jp vertical" lang="ja">作品</p>
       </div>
@@ -68,164 +67,62 @@
         <h2 id="files-title" class="sr-only">Lista de projetos</h2>
 
         <div class="filters">
-          <div class="filter-group" role="group" aria-label="Filtrar projetos por categoria">
+          <div class="filter-group" role="group" aria-label="Filtrar projetos por linguagem">
             <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
-            <button type="button" data-filter="web" aria-pressed="false">Web</button>
-            <button type="button" data-filter="js" aria-pressed="false">JavaScript</button>
-            <button type="button" data-filter="jogo" aria-pressed="false">Jogos</button>
-            <button type="button" data-filter="design" aria-pressed="false">Design</button>
+            <button type="button" data-filter="ts" aria-pressed="false">TypeScript</button>
+            <button type="button" data-filter="py" aria-pressed="false">Python</button>
           </div>
           <div class="search">
-            <label for="busca">BUSCAR PADRÃO:</label>
-            <input id="busca" type="search" placeholder="ex.: api, css, jogo" autocomplete="off">
+            <label for="busca">BUSCAR:</label>
+            <input id="busca" type="search" placeholder="ex.: discord, python, senhas" autocomplete="off">
           </div>
         </div>
-        <p class="mono dim" id="result-count" aria-live="polite">6 arquivos encontrados</p>
+        <p class="mono dim" id="result-count" aria-live="polite">2 arquivos encontrados</p>
 
         <ul class="files" id="files">
           <li>
-            <article class="file" id="projeto-01" data-tags="web js">
+            <article class="file" id="projeto-01" data-tags="ts">
               <div class="thumb thumb-a" aria-hidden="true"><span class="thumb-num">01</span></div>
-              <div class="file-head"><span>ARQUIVO 01</span><span>PADRÃO: AZUL</span></div>
+              <div class="file-head"><span>ARQUIVO 01</span><span>TYPESCRIPT</span></div>
               <div class="file-body">
-                <h2>Portfólio NERV</h2>
-                <p>Este site: um portfólio temático com title cards, HUD, sistema MAGI e muitos detalhes interativos.</p>
-                <ul class="tag-list"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                <h2>Naruto Bot</h2>
+                <p>Projeto pessoal: servidor no Discord inspirado em Naruto, com bot desenvolvido em TypeScript. Atualmente com 1.700 membros.</p>
+                <ul class="tag-list"><li>TypeScript</li><li>Discord</li><li>Bot</li></ul>
                 <button type="button" class="btn" data-open>Abrir arquivo <span class="arrow">→</span></button>
                 <div class="file-details">
-                  <h3>MISSÃO</h3>
-                  <p>Criar um portfólio com conteúdo válido, layout em Grid e Flexbox, várias páginas e recursos em JavaScript, sem nenhum framework.</p>
-                  <h3>RECURSOS</h3>
+                  <h3>SOBRE O PROJETO</h3>
+                  <p>Projeto pessoal que reúne uma comunidade no Discord inspirada no universo de Naruto, com um bot próprio desenvolvido em TypeScript.</p>
+                  <h3>DESTAQUES</h3>
                   <ul>
-                    <li>Tela de boot, transições em estilo title card e cursor de mira.</li>
-                    <li>Globo em wireframe desenhado em canvas e girado com o mouse.</li>
-                    <li>Formulário avaliado pelos três computadores MAGI.</li>
+                    <li>Bot desenvolvido em TypeScript.</li>
+                    <li>Comunidade com 1.700 membros atualmente.</li>
                   </ul>
                   <div class="modal-links">
-                    <a class="btn btn-accent" href="index.html">Ver site</a>
-                    <a class="btn" href="https://github.com/saculmis">Código-fonte</a>
+                    <a class="btn btn-accent" href="https://github.com/saculmis">Ver no GitHub</a>
                   </div>
                 </div>
               </div>
             </article>
           </li>
           <li>
-            <article class="file" id="projeto-02" data-tags="js jogo">
-              <div class="thumb thumb-b" aria-hidden="true"><span class="thumb-num">02</span></div>
-              <div class="file-head"><span>ARQUIVO 02</span><span>PADRÃO: LARANJA</span></div>
+            <article class="file" id="projeto-02" data-tags="py">
+              <div class="thumb thumb-c" aria-hidden="true"><span class="thumb-num">02</span></div>
+              <div class="file-head"><span>ARQUIVO 02</span><span>PYTHON</span></div>
               <div class="file-body">
-                <h2>Jogo Sincronia</h2>
-                <p>Jogo da memória em que cada par encontrado aumenta a sua taxa de sincronização.</p>
-                <ul class="tag-list"><li>JavaScript</li><li>DOM</li><li>Jogo</li></ul>
+                <h2>CofreSeguro</h2>
+                <p>Cofre de senhas em Python, criado no primeiro período para a disciplina de Fundamentos de Programação.</p>
+                <ul class="tag-list"><li>Python</li><li>Acadêmico</li></ul>
                 <button type="button" class="btn" data-open>Abrir arquivo <span class="arrow">→</span></button>
                 <div class="file-details">
-                  <h3>MISSÃO</h3>
-                  <p>Praticar manipulação do DOM, eventos e lógica de estado com um jogo simples e divertido.</p>
-                  <h3>RECURSOS</h3>
+                  <h3>SOBRE O PROJETO</h3>
+                  <p>Projeto do primeiro período do curso de Ciência da Computação, desenvolvido na disciplina de Fundamentos de Programação.</p>
+                  <h3>DESTAQUES</h3>
                   <ul>
-                    <li>Embaralhamento das cartas a cada partida.</li>
-                    <li>Cronômetro, contador de jogadas e recorde salvo no navegador.</li>
-                    <li>Animações de virada feitas com CSS 3D.</li>
+                    <li>Cofre para guardar senhas, desenvolvido em Python.</li>
+                    <li>Projeto acadêmico do 1º período.</li>
                   </ul>
                   <div class="modal-links">
-                    <a class="btn btn-accent" href="https://github.com/saculmis">Ver projeto</a>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="file" id="projeto-03" data-tags="web js">
-              <div class="thumb thumb-c" aria-hidden="true"><span class="thumb-num">03</span></div>
-              <div class="file-head"><span>ARQUIVO 03</span><span>PADRÃO: VERDE</span></div>
-              <div class="file-body">
-                <h2>Tarefas MAGI</h2>
-                <p>Lista de tarefas com prioridades, filtros e dados salvos com localStorage.</p>
-                <ul class="tag-list"><li>JavaScript</li><li>localStorage</li></ul>
-                <button type="button" class="btn" data-open>Abrir arquivo <span class="arrow">→</span></button>
-                <div class="file-details">
-                  <h3>MISSÃO</h3>
-                  <p>Construir um CRUD completo no navegador, com foco em código organizado e acessível.</p>
-                  <h3>RECURSOS</h3>
-                  <ul>
-                    <li>Adicionar, editar, concluir e excluir tarefas.</li>
-                    <li>Filtros por status e contador de pendências.</li>
-                    <li>Tudo persiste mesmo depois de fechar a aba.</li>
-                  </ul>
-                  <div class="modal-links">
-                    <a class="btn btn-accent" href="https://github.com/saculmis">Ver projeto</a>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="file" id="projeto-04" data-tags="web design">
-              <div class="thumb thumb-f" aria-hidden="true"><span class="thumb-num">04</span></div>
-              <div class="file-head"><span>ARQUIVO 04</span><span>PADRÃO: AMARELO</span></div>
-              <div class="file-body">
-                <h2>Café Tóquio-3</h2>
-                <p>Landing page responsiva de uma cafeteria fictícia, do protótipo no Figma ao código.</p>
-                <ul class="tag-list"><li>HTML</li><li>CSS</li><li>Figma</li></ul>
-                <button type="button" class="btn" data-open>Abrir arquivo <span class="arrow">→</span></button>
-                <div class="file-details">
-                  <h3>MISSÃO</h3>
-                  <p>Levar um layout do Figma ao navegador, com fidelidade visual em qualquer tamanho de tela.</p>
-                  <h3>RECURSOS</h3>
-                  <ul>
-                    <li>Layout mobile-first com CSS Grid.</li>
-                    <li>Cardápio com cards e tipografia expressiva.</li>
-                  </ul>
-                  <div class="modal-links">
-                    <a class="btn btn-accent" href="https://github.com/saculmis">Ver projeto</a>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="file" id="projeto-05" data-tags="web js">
-              <div class="thumb thumb-d" aria-hidden="true"><span class="thumb-num">05</span></div>
-              <div class="file-head"><span>ARQUIVO 05</span><span>PADRÃO: VERMELHO</span></div>
-              <div class="file-body">
-                <h2>Previsão do tempo</h2>
-                <p>Aplicação que consulta uma API de clima e mostra a previsão da sua cidade.</p>
-                <ul class="tag-list"><li>JavaScript</li><li>API</li><li>Fetch</li></ul>
-                <button type="button" class="btn" data-open>Abrir arquivo <span class="arrow">→</span></button>
-                <div class="file-details">
-                  <h3>MISSÃO</h3>
-                  <p>Aprender a consumir APIs com fetch e async/await, tratando erros e estados de carregamento.</p>
-                  <h3>RECURSOS</h3>
-                  <ul>
-                    <li>Busca por cidade com sugestões.</li>
-                    <li>Ícones e cores que mudam conforme o clima.</li>
-                  </ul>
-                  <div class="modal-links">
-                    <a class="btn btn-accent" href="https://github.com/saculmis">Ver projeto</a>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="file" id="projeto-06" data-tags="design">
-              <div class="thumb thumb-e" aria-hidden="true"><span class="thumb-num">06</span></div>
-              <div class="file-head"><span>ARQUIVO 06</span><span>PADRÃO: ROXO</span></div>
-              <div class="file-body">
-                <h2>Pôsteres retrô</h2>
-                <p>Série de pôsteres digitais inspirados na estética dos animes dos anos 90.</p>
-                <ul class="tag-list"><li>Design</li><li>Tipografia</li></ul>
-                <button type="button" class="btn" data-open>Abrir arquivo <span class="arrow">→</span></button>
-                <div class="file-details">
-                  <h3>MISSÃO</h3>
-                  <p>Explorar composição, contraste e tipografia condensada, as mesmas referências usadas neste site.</p>
-                  <h3>RECURSOS</h3>
-                  <ul>
-                    <li>Grade editorial com molduras e textos em japonês.</li>
-                    <li>Texturas de granulação e meio-tom.</li>
-                  </ul>
-                  <div class="modal-links">
-                    <a class="btn btn-accent" href="https://github.com/saculmis">Ver galeria</a>
+                    <a class="btn btn-accent" href="https://github.com/saculmis">Ver no GitHub</a>
                   </div>
                 </div>
               </div>
@@ -233,7 +130,7 @@
           </li>
         </ul>
 
-        <p class="empty" id="empty" hidden><strong>Nenhum padrão detectado</strong>Tente outro filtro ou outra busca.</p>
+        <p class="empty" id="empty" hidden><strong>Nenhum projeto encontrado</strong>Tente outro filtro ou outra busca.</p>
       </div>
     </section>
 
@@ -247,14 +144,28 @@
         <div id="modal-details"></div>
       </div>
     </dialog>
+
+    <section class="section" aria-labelledby="next-title">
+      <div class="wrap">
+        <div class="next-ep reveal">
+          <div>
+            <p class="kicker">Próximo episódio</p>
+            <h2 id="next-title" class="tc">Contato</h2>
+            <p>E-mail e GitHub para falar comigo.</p>
+            <a class="btn" href="contato.html">Ir para o episódio 04 <span class="arrow">→</span></a>
+          </div>
+          <p class="jp vertical" lang="ja">次回予告</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <p class="footer-big jp" lang="ja">逃げちゃダメだ。</p>
-          <p class="dim">“Eu não posso fugir.” Feito à mão com HTML, CSS e JavaScript.</p>
+          <p class="footer-big jp" lang="ja">ルーカス・バロス</p>
+          <p class="dim">Lucas Barros · Estudante de Ciência da Computação.</p>
         </div>
         <nav aria-label="Navegação do rodapé">
           <h2>ÍNDICE</h2>
@@ -268,15 +179,13 @@
         <div>
           <h2>CANAIS</h2>
           <ul>
+            <li><a href="mailto:lucasbarroscavalcanti@gmail.com">E-mail</a></li>
             <li><a href="https://github.com/saculmis">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/">LinkedIn</a></li>
-            <li><a href="contato.html">E-mail</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© <span id="year">2026</span> Lucas Barros Cavalcanti · Projeto de fã, sem afiliação com Khara ou Gainax.</p>
-        <button type="button" class="alert-btn" data-alert>⚠ TESTAR ALERTA</button>
+        <p>© <span id="year">2026</span> Lucas Barros Cavalcanti</p>
       </div>
     </div>
   </footer>

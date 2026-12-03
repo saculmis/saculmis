@@ -27,19 +27,17 @@
 
   var visitor = document.getElementById('visitor');
   if (visitor && Number(store.get('eva-visits')) > 1) {
-    visitor.textContent = 'PILOTO VETERANO';
+    visitor.textContent = 'RECORRENTE';
   }
 
   /* ---------- 2. Tela de boot (uma vez por sessão) ---------- */
   var LINES = [
-    ['NERV // MAGI SYSTEM v3.11 — INICIALIZANDO', ''],
-    ['> CONECTANDO MELCHIOR-1 ............ ', 'ok', '[OK]'],
-    ['> CONECTANDO BALTHASAR-2 ........... ', 'ok', '[OK]'],
-    ['> CONECTANDO CASPER-3 .............. ', 'ok', '[OK]'],
-    ['> CARREGANDO PORTFOLIO.HTML ........ ', 'ok', '[OK]'],
-    ['> CAMPO A.T. ....................... ', 'warn', '[AVISO] OSCILANDO'],
-    ['> CABO UMBILICAL ................... ', 'ok', 'CONECTADO'],
-    ['> SINCRONIZANDO PILOTO ............. ', 'ok', '87,4%'],
+    ['LB // PORTFÓLIO v1.0 — INICIALIZANDO', ''],
+    ['> CARREGANDO PERFIL ................ ', 'ok', '[OK]'],
+    ['> CARREGANDO PROJETOS .............. ', 'ok', '[OK]'],
+    ['> CARREGANDO CONTATO ............... ', 'ok', '[OK]'],
+    ['> TYPESCRIPT · JAVASCRIPT · PYTHON . ', 'ok', '[OK]'],
+    ['> HTML · CSS ....................... ', 'ok', '[OK]'],
     ['', ''],
     ['', 'big', 'SISTEMA PRONTO'],
     ['', ''],
@@ -143,7 +141,7 @@
   for (var p = 0; p < 26; p++) {
     POIS.push({ lat: (Math.random() - 0.5) * Math.PI * 0.9, lon: Math.random() * Math.PI * 2 });
   }
-  var TOKYO = { lat: 0.62, lon: 2.44 };
+  var HOME = { lat: -0.26, lon: 5.4 };
 
   var rotY = 0;
   var rotX = -0.35;
@@ -279,8 +277,8 @@
       ctx.fillRect(s.x - 1.5, s.y - 1.5, 3, 3);
     });
 
-    /* marcador de Tóquio-3 */
-    var tk = project(sph(TOKYO.lat, TOKYO.lon), R, cx, cy);
+    /* marcador do Brasil */
+    var tk = project(sph(HOME.lat, HOME.lon), R, cx, cy);
     if (tk.z > -0.1) {
       var pulse = 6 + (Math.sin(t / 220) + 1) * 5;
       ctx.strokeStyle = red;
@@ -298,7 +296,7 @@
       ctx.lineTo(tk.x + 110, tk.y - 30);
       ctx.stroke();
       ctx.font = '12px "Share Tech Mono", monospace';
-      ctx.fillText('TÓQUIO-3 // 第3新東京市', tk.x + 32, tk.y - 36);
+      ctx.fillText('BRASIL // ブラジル', tk.x + 32, tk.y - 36);
     }
 
     /* leituras do HUD */
