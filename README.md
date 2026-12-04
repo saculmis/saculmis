@@ -135,7 +135,8 @@ nem bibliotecas.
 
 A estética é inspirada em pôsteres e interfaces de animes dos anos 90: title cards em serifa
 condensada, HUD, textos em japonês, granulação de VHS e uma paleta de preto, branco, vermelho e
-roxo. Nenhuma imagem externa é usada: todos os gráficos são desenhados com CSS, SVG e canvas.
+roxo. Fora a foto do perfil, nenhuma imagem é usada: todos os gráficos são desenhados com CSS, SVG
+e canvas.
 
 ---
 
@@ -195,7 +196,8 @@ saculmis/
 │   ├── home.js        # boot, painel WELCOME e globo 3D
 │   └── projetos.js    # filtro, busca e modal
 └── assets/
-    └── favicon.svg
+    ├── favicon.svg
+    └── foto.jpg       # foto do perfil (EP:02 Sobre)
 ```
 
 ### Como rodar
@@ -206,7 +208,7 @@ Para rodar localmente não precisa instalar nada: abra o `index.html` no navegad
 
 ### Personalização rápida
 
-- **Foto**: em `sobre.html` há um comentário mostrando onde trocar o SVG por uma `<img>`.
+- **Foto**: substitua `assets/foto.jpg` (proporção próxima de 4:5); ela aparece no quadro do perfil em `sobre.html`.
 - **Projetos**: cada projeto é um `<article class="file">` em `projetos.html`. O atributo
   `data-tags` define as categorias usadas no filtro (`ts`, `py`).
 
