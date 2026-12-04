@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js" data-unit="01">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucas Barros — Portfólio | EP:01 Início</title>
+  <meta name="description" content="Portfólio de Lucas Barros, estudante de Ciência da Computação.">
+  <meta name="theme-color" content="#0b0a0c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;700&amp;family=Noto+Serif+Display:wdth,wght@62.5..100,400..900&amp;family=Noto+Serif+JP:wght@700;900&amp;family=Share+Tech+Mono&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.remove('no-js');
+    try { var u = localStorage.getItem('eva-unit'); if (u) { document.documentElement.setAttribute('data-unit', u); } } catch (e) {}
+  </script>
+  <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body data-page="index">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="none" stroke="#d7263d" stroke-width="3"/><polygon points="32,16 46,24 46,40 32,48 18,40 18,24" fill="none" stroke="#ece6d6" stroke-width="2"/><circle cx="32" cy="32" r="4" fill="#ece6d6"/></svg>
+        <span class="brand-text"><strong>L. BARROS</strong><small>PORTFÓLIO // DEV</small></span>
+      </a>
+
+      <nav class="main-nav" id="menu" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html" aria-current="page"><span class="ep">EP:01 · <span lang="ja">起動</span></span><span class="label">Início</span></a></li>
+          <li><a href="sobre.html"><span class="ep">EP:02 · <span lang="ja">自己紹介</span></span><span class="label">Sobre</span></a></li>
+          <li><a href="projetos.html"><span class="ep">EP:03 · <span lang="ja">作品</span></span><span class="label">Projetos</span></a></li>
+          <li><a href="contato.html"><span class="ep">EP:04 · <span lang="ja">連絡</span></span><span class="label">Contato</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="hud">
+        <div class="units" role="group" aria-label="Escolher tema de cores">
+          <button type="button" data-unit="00" aria-pressed="false" title="Tema azul">00</button>
+          <button type="button" data-unit="01" aria-pressed="true" title="Tema roxo">01</button>
+          <button type="button" data-unit="02" aria-pressed="false" title="Tema vermelho">02</button>
+        </div>
+        <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false">SOM: OFF</button>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <aside class="welcome" aria-labelledby="welcome-title">
+          <h2 id="welcome-title">WELCOME</h2>
+          <dl>
+            <dt>USUÁRIO:</dt><dd id="visitor">VISITANTE</dd>
+            <dt>DATA:</dt><dd id="today">--/--/----</dd>
+            <dt>LOCAL:</dt><dd>BRASIL</dd>
+            <dt>ACESSO Nº:</dt><dd id="visits">001</dd>
+          </dl>
+        </aside>
+
+        <div class="hero-title">
+          <p class="kicker">Portfólio</p>
+          <h1 id="hero-title" class="tc">
+            <span class="line glitch" data-text="Lucas">Lucas</span>
+            <span class="line glitch" data-text="Barros">Barros</span>
+          </h1>
+          <p class="episode helv"><span>Episódio:01</span><span class="dim">Início</span></p>
+          <div class="hero-cta">
+            <a class="btn btn-accent" href="projetos.html">Ver projetos <span class="arrow">→</span></a>
+            <a class="btn" href="contato.html">Entrar em contato</a>
+          </div>
+        </div>
+
+        <figure class="globe-wrap">
+          <canvas id="globe" width="520" height="520">Globo em wireframe girando.</canvas>
+          <svg class="spark spark-1" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 38 62 46 100 50C62 54 54 62 50 100C46 62 38 54 0 50C38 46 46 38 50 0Z" fill="#fff"/></svg>
+          <svg class="spark spark-2" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 38 62 46 100 50C62 54 54 62 50 100C46 62 38 54 0 50C38 46 46 38 50 0Z" fill="#fff"/></svg>
+          <svg class="spark spark-3" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 38 62 46 100 50C62 54 54 62 50 100C46 62 38 54 0 50C38 46 46 38 50 0Z" fill="#fff"/></svg>
+          <figcaption>ARRASTE PARA GIRAR O GLOBO</figcaption>
+        </figure>
+
+        <div class="hero-vertical">
+          <p class="jp vertical" lang="ja">ルーカス・バロス</p>
+          <p class="jp vertical" lang="ja">ポートフォリオ</p>
+        </div>
+
+        <p class="status"><span class="dot"></span><span>STATUS: <strong>ESTUDANTE DE CIÊNCIA DA COMPUTAÇÃO</strong></span></p>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Caution</span><span class="jp">警告</span><span>Desenvolvimento em andamento</span><span class="jp">注意</span><span>TypeScript · JavaScript · Python</span><span class="jp">危険</span><span>Caution</span><span class="jp">警告</span><span>Desenvolvimento em andamento</span><span class="jp">注意</span><span>TypeScript · JavaScript · Python</span><span class="jp">危険</span>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="feat-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">Projetos em destaque</p>
+            <h2 id="feat-title" class="tc">Arquivos recentes</h2>
+          </div>
+          <p class="jp" lang="ja">最新ファイル</p>
+        </div>
+
+        <div class="collage">
+          <article class="feature reveal">
+            <span class="code">FILE-01</span>
+            <div class="thumb thumb-a" aria-hidden="true"><span class="thumb-num">01</span></div>
+            <div class="feature-body">
+              <h3><a href="projetos.html#projeto-01">Naruto Bot</a></h3>
+              <p>Servidor no Discord inspirado em Naruto, com bot em TypeScript e 1.700 membros.</p>
+              <ul class="tag-list"><li>TypeScript</li><li>Discord</li><li>Bot</li></ul>
+            </div>
+          </article>
+          <article class="feature reveal">
+            <span class="code">FILE-02</span>
+            <div class="thumb thumb-c" aria-hidden="true"><span class="thumb-num">02</span></div>
+            <div class="feature-body">
+              <h3><a href="projetos.html#projeto-02">CofreSeguro</a></h3>
+              <p>Cofre de senhas em Python, projeto da disciplina de Fundamentos de Programação.</p>
+              <ul class="tag-list"><li>Python</li><li>Acadêmico</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="next-title">
+      <div class="wrap">
+        <div class="next-ep reveal">
+          <div>
+            <p class="kicker">Próximo episódio</p>
+            <h2 id="next-title" class="tc">Sobre mim</h2>
+            <p>Formação, linguagens e ferramentas com que trabalho.</p>
+            <a class="btn" href="sobre.html">Ir para o episódio 02 <span class="arrow">→</span></a>
+          </div>
+          <p class="jp vertical" lang="ja">次回予告</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-big jp" lang="ja">ルーカス・バロス</p>
+          <p class="dim">Lucas Barros · Estudante de Ciência da Computação.</p>
+        </div>
+        <nav aria-label="Navegação do rodapé">
+          <h2>ÍNDICE</h2>
+          <ul>
+            <li><a href="index.html">EP:01 Início</a></li>
+            <li><a href="sobre.html">EP:02 Sobre</a></li>
+            <li><a href="projetos.html">EP:03 Projetos</a></li>
+            <li><a href="contato.html">EP:04 Contato</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>CANAIS</h2>
+          <ul>
+            <li><a href="mailto:lucasbarroscavalcanti@gmail.com">E-mail</a></li>
+            <li><a href="mailto:lbc2@cesar.school">E-mail CESAR</a></li>
+            <li><a href="https://github.com/saculmis">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/lucas-barros-5256b9330">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Lucas Barros Cavalcanti</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
