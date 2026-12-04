@@ -17,14 +17,15 @@ roxo. Nenhuma imagem externa é usada: todos os gráficos são desenhados com CS
 | `index.html` | EP:01 Início | Tela de boot, painel WELCOME, globo 3D interativo e arquivos recentes |
 | `sobre.html` | EP:02 Sobre | Perfil, formação e arsenal (linguagens e ferramentas) |
 | `projetos.html` | EP:03 Projetos | Naruto Bot e CofreSeguro, com filtro por linguagem, busca e janela de detalhes |
-| `contato.html` | EP:04 Contato | Canais diretos: e-mail e GitHub |
+| `contato.html` | EP:04 Contato | Canais diretos: e-mail pessoal, e-mail da CESAR, GitHub e LinkedIn |
 
 ## Projetos
 
 - **Naruto Bot**: projeto pessoal de servidor no Discord inspirado em Naruto, com bot desenvolvido
-  em TypeScript. Atualmente com 1.700 membros.
+  em TypeScript. Atualmente com 1.700 membros. [Entrar no servidor](https://discord.gg/kG2pFbb6AG).
 - **CofreSeguro**: cofre de senhas em Python, projeto do primeiro período na disciplina de
-  Fundamentos de Programação.
+  Fundamentos de Programação. [Repositório](https://github.com/saculmis/fp-cofreSeguro)
+  (fork de [rps4-school/fp-cofreSeguro](https://github.com/rps4-school/fp-cofreSeguro)).
 
 ## Recursos interativos (JavaScript)
 
@@ -44,14 +45,16 @@ roxo. Nenhuma imagem externa é usada: todos os gráficos são desenhados com CS
       `figure`/`figcaption`, `dl`, `address`, `dialog`, além de `lang="ja"` nos textos em japonês.
 - [x] **Navegação**: `index.html` e mais três páginas (sobre, projetos e contato).
 - [x] **JavaScript**: vários recursos, listados acima.
-- [ ] **Marcação válida**: as páginas passam no `html-validate` sem erros. Falta confirmar cada uma
-      no [Markup Validation Service do W3C](https://validator.w3.org/) ("Validate by File Upload").
+- [x] **Marcação válida**: as quatro páginas passam no
+      [Markup Validation Service do W3C](https://validator.w3.org/) sem erros nem avisos, e o
+      `style.css` passa no [CSS Validation Service do W3C](https://jigsaw.w3.org/css-validator/).
 - [x] **README** com mais de um commit.
 
 ## Estrutura
 
 ```
-portfolio-eva/
+saculmis/
+├── README.md
 ├── index.html
 ├── sobre.html
 ├── projetos.html
@@ -68,8 +71,9 @@ portfolio-eva/
 
 ## Como rodar
 
-Não precisa instalar nada: abra o `index.html` no navegador. Para publicar, ative o
-**GitHub Pages** no repositório (Settings → Pages → branch `main`, pasta `/root`).
+O site está publicado no GitHub Pages: **https://saculmis.github.io/saculmis/**.
+
+Para rodar localmente não precisa instalar nada: abra o `index.html` no navegador.
 
 ## Personalização rápida
 
